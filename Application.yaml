@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: project-k8s
+  name: k8s-deployment
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: project-k8s
+      app: k8s-deployment
   template:
     metadata:
       labels:
-        app: project-k8s
+        app: k8s-deployment
     spec:
       containers:
-      - name: project-k8s
-        image: tampoohoonm/jenkins-nodejs:latest
+      - name: k8s-deployment
+        image: debopriyoroy/nodejs-project:latest
         ports:
         - containerPort: 3000
 
@@ -23,11 +23,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: project-k8s
+  name: k8s-deployment
 spec:
   type: LoadBalancer 
   selector:
-    app: project-k8s
+    app: k8s-deployment
   ports:
   - protocol: TCP
     port: 80
